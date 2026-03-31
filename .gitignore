@@ -1,0 +1,32 @@
+# Fichiers binaires et objets compilés
+bin/
+obj/
+
+# Fichiers utilisateur Visual Studio
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Dossiers de packages NuGet
+*.nupkg
+packages/
+*.snupkg
+
+# Fichiers générés par le build
+*.log
+*.vspscc
+
+# Dossiers spécifiques à Visual Studio
+.vs/
+.vscode/
+
+# JetBrains Rider (si utilisé)
+.idea/
+
+# Cache de test
+TestResults/
+
+# Autres fichiers temporaires
+*.cache
+*.pdb
