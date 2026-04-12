@@ -1,13 +1,26 @@
 ﻿using Certification_Algo_SD._01_Complexite.BigO;
+using Certification_Algo_SD._02_StructuresLineaires.Tableaux;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 class Program
 {
     static void Main(string[] args)
     {
-        AnalyseComplexe analyse = new AnalyseComplexe();
+        ExemplesSimples exp = new ExemplesSimples(3);
 
-        int[] numbers = { 1, 2, 3 };
+        exp.PrintElement(0);
+        exp.PrintElements();
+        exp.PrintCombinaison();
 
-        analyse.print(numbers);
+        TableauxStatiques numbers = new TableauxStatiques(5);
+
+        numbers.AddElement(10);
+        numbers.AddElement(20);
+        numbers.AddElement(30);
+        numbers.AddElement(40);
+
+        numbers.Print();
+        numbers.AddElementAtIndex(0, 90);
+        numbers.Print();
     }
 }
