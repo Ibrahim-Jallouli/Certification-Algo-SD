@@ -12,15 +12,43 @@ class Program
         exp.PrintElements();
         exp.PrintCombinaison();
 
-        TableauxStatiques numbers = new TableauxStatiques(5);
+        TableauStatiques tabStatique = new TableauStatiques(5);
 
-        numbers.AddElement(10);
-        numbers.AddElement(20);
-        numbers.AddElement(30);
-        numbers.AddElement(40);
+        tabStatique.AddElement(10);
+        tabStatique.AddElement(20);
+        tabStatique.AddElement(30);
+        tabStatique.AddElement(40);
+        tabStatique.AddElementAtIndex(0, 90);
+        tabStatique.Sort();
+        tabStatique.Print();
 
-        numbers.Print();
-        numbers.AddElementAtIndex(0, 90);
-        numbers.Print();
+
+
+        TableauDynamiquesList tabList = new TableauDynamiquesList();
+        tabList.AddItems([1, 2, 3, 4]);
+        tabList.Print();
+
+        TableauDynamiquesSet tabSet = new TableauDynamiquesSet();
+        tabSet.Add("1");
+        tabSet.Add("4");
+        tabSet.Add("3");
+        tabSet.Add("4b");
+        tabSet.Remove("2");
+        tabSet.Add("5b");
+        tabSet.GetHashCodeItem();
+
+        var sortedSet = tabSet.Sort();
+        foreach (var item in sortedSet)
+        {
+            Console.Write( $"{item} ");
+        }
+        Console.WriteLine();    
+
+        DictionaryMap map = new DictionaryMap();
+        map.Add(1, "ok");
+        map.Print();
+
+        map.Remove(1);
+        map.Print();
     }
 }

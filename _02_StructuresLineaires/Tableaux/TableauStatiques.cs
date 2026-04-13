@@ -10,12 +10,12 @@ using System.Xml.Linq;
 
 namespace Certification_Algo_SD._02_StructuresLineaires.Tableaux
 {
-    internal class TableauxStatiques
+    internal class TableauStatiques
     {
         private int count = 0;
         private int[] items;
         
-        public TableauxStatiques(int size)
+        public TableauStatiques(int size)
         {
             this.items = new int[size];
         }
@@ -161,6 +161,11 @@ namespace Certification_Algo_SD._02_StructuresLineaires.Tableaux
                 i++;
             }
             return i != items.Length;
+        }
+
+        public void Sort()
+        {
+            Array.Sort(items);
         }
     }
 }
