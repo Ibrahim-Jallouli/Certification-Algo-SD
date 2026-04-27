@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -11,6 +12,7 @@ namespace Certification_Algo_SD._02_StructuresLineaires.Tableaux.Exercices
         private Event?[] events;
         private int count = 0;
         private int capacity = 5;
+
         public EventsArray()
         {
             events = new Event?[capacity];
@@ -74,6 +76,37 @@ namespace Certification_Algo_SD._02_StructuresLineaires.Tableaux.Exercices
             }
             events[count -1] = null;
             count--;
+        }
+
+        public void Sort()
+        {
+            Array.Sort(events, 0, count);
+        }
+
+        public void Sort(IComparer<Event> comparer)
+        {
+            Array.Sort(events, 0, count, comparer);
+        }
+
+
+        public void Print()
+        {
+            for (int i = 0; i < count; i++)
+            {
+                Console.WriteLine(events[i]);
+            }
+        }
+
+        public int NbrTodayLogins()
+        {
+            var today = DateTime.Today;
+            return events.Where(x=> x != null && "LOGIN".Equals(x.Action) && x.Timestamp >= today && x.Timestamp < today.AddDays(1)).Count();
+        }
+
+        public void GetUser1Logs()
+        {
+            Console.WriteLine("USER 1 LOGS : ");
+             events.Where(x => x != null && x.UserId == 1).ToList().ForEach(x=> Console.WriteLine(x));
         }
     }
 }

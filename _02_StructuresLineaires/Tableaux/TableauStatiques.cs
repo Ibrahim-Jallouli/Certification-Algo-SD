@@ -167,5 +167,34 @@ namespace Certification_Algo_SD._02_StructuresLineaires.Tableaux
         {
             Array.Sort(items);
         }
+
+        public int StrStr(string haystack, string needle)
+        {
+            int i = 0;
+            while (i < haystack.Length)
+            {
+                while (i < haystack.Length && haystack[i] != needle[0])
+                {
+                    i++;
+                }
+
+                int result = i;
+                int j = 0;
+                Console.WriteLine(haystack[i]);
+                while (j < needle.Length && i < haystack.Length && haystack[i] == needle[j])
+                {
+                    i++;
+                    j++;
+                }
+
+                if (j == needle.Length)
+                {
+                    return result;
+                }
+                i = result + 1;
+            }
+
+            return -1;
+        }
     }
 }

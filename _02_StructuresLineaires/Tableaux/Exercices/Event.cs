@@ -6,17 +6,17 @@ using System.Threading.Tasks;
 
 namespace Certification_Algo_SD._02_StructuresLineaires.Tableaux.Exercices
 {
-    internal class Event
+    internal class Event : IComparable<Event>
     {
-        private int userId { get; set; }
-        private DateTime timestamp { get; set; }
-        private string action { get; set; }
+        public int UserId { get; }
+        public DateTime Timestamp { get;}
+        public string Action { get; }
 
         public Event(int userId, DateTime timestamp, string action)
         {
-            this.userId = userId;
-            this.timestamp = timestamp;
-            this.action = action;
+            this.UserId = userId;
+            this.Timestamp = timestamp;
+            this.Action = action;
         }
 
         public override bool Equals(object? obj)
@@ -26,12 +26,23 @@ namespace Certification_Algo_SD._02_StructuresLineaires.Tableaux.Exercices
             Event? e = obj as Event;
             if (e == null) return false;
 
-            return this.timestamp == e.timestamp && this.userId == e.userId && this.action==e.action;
+            return this.Timestamp == e.Timestamp && this.UserId == e.UserId && this.Action==e.Action;
         }
 
         public override int GetHashCode()
         {
-            return HashCode.Combine(userId, timestamp, action);
+            return HashCode.Combine(UserId, Timestamp, Action);
+        }
+
+        public override string ToString()
+        {
+            return $"Uid: {this.UserId}, Action: {this.Action}, Time: {this.Timestamp.ToString()}";
+        }
+
+        public int CompareTo(Event? other)
+        {
+            if(other == null) return 1;
+            return string.Compare(this.Action, other.Action, StringComparison.OrdinalIgnoreCase);
         }
 
     }
