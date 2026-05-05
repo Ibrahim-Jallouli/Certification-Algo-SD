@@ -108,5 +108,12 @@ namespace Certification_Algo_SD._02_StructuresLineaires.Tableaux.Exercices
             Console.WriteLine("USER 1 LOGS : ");
              events.Where(x => x != null && x.UserId == 1).ToList().ForEach(x=> Console.WriteLine(x));
         }
+        public List<Event> ToList()
+        {
+            return events
+                .Where(x => x != null)
+                .Select(x => x!) // null-forgiving operator
+                .ToList();
+        }
     }
 }

@@ -10,7 +10,6 @@ namespace Certification_Algo_SD._02_StructuresLineaires.Tableaux.Exercices
     {
         static void Main(string[] args)
         {
-
             EventsArray tabEvents = new EventsArray();
             EventTimeComparer TimeComparer = new EventTimeComparer();
             DateTime baseTime = DateTime.Now;
@@ -41,9 +40,19 @@ namespace Certification_Algo_SD._02_StructuresLineaires.Tableaux.Exercices
             tabEvents.Print();
 
             Console.WriteLine($"nombre de login {tabEvents.NbrTodayLogins()}");
-
-
             tabEvents.GetUser1Logs();
+
+
+            List<Event> eventList = new List<Event>();
+            eventList = tabEvents.ToList();
+
+            Console.WriteLine();
+            Console.WriteLine("List : ");
+            foreach (var item in eventList)
+            {
+                Console.WriteLine(item.ToString());
+            }
+
 
         }
 
